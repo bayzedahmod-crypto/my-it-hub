@@ -1,1 +1,23 @@
-
+{
+  "name": "itplatform0",
+  "version": "1.0.0",
+  "description": "Multilingual web platform wrapped with Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.itplatform0.app",
+    "productName": "IT Platform",
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
