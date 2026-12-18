@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>IT Platform Hub — গ্লোবাল আইটি ও নলেজ পোর্টাল</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet"/>
+
+    <style>
+        /* Global & Dynamic Theming */
+        :root {
+            --bg-color: #f0f2f5;
+            --container-bg: #ffffff;
+            --text-color: #333333;
+            --primary-color: #1877f2;
+            --nav-bg: #ffffff;
+            --card-border: rgba(128,128,128,0.2);
+        }
+
+        body[data-theme="home"] { --bg-color: #e9ecef; --container-bg: #ffffff; --text-color: #222222; --primary-color: #2c3e50; }
+        body[data-theme="chat"] { --bg-color: #e5ddd5; --container-bg: #ece5dd; --text-color: #111b21; --primary-color: #075E54; }
+        body[data-theme="music"] { --bg-color: #121212; --container-bg: #181818; --text-color: #ffffff; --primary-color: #1db954; --nav-bg: #282828; --card-border: #333333; }
+        body[data-theme="payment"] { --bg-color: #0f2027; --container-bg: linear-gradient(135deg, #203a43, #2c5364); --text-color: #ffffff; --primary-color: #00c6ff; --nav-bg: #132830; --card-border: rgba(255,255,255,0.2); }
+        body[data-theme="docs"] { --bg-color: #f8f9fa; --container-bg: #ffffff; --text-color: #202124; --primary-color: #1a73e8; }
+        body[data-theme="ecommerce"] { --bg-color: #eaeded; --container-bg: #ffffff; --text-color: #0f1111; --primary-color: #ff9900; }
+        body[data-theme="ai"] { --bg-color: #131314; --container-bg: #1e1e1e; --text-color: #e0e0e0; --primary-color: #0088ff; --nav-bg: #131314; --card-border: #333333; }
+        body[data-theme="religion"] { --bg-color: #013a20; --container-bg: #024d2b; --text-color: #ffffff; --primary-color: #f1c40f; --nav-bg: #012816; --card-border: rgba(241,196,15,0.3); }
+        body[data-theme="apps"] { --bg-color: #1f1f1f; --container-bg: #2d2d2d; --text-color: #ffffff; --primary-color: #3498db; --nav-bg: #121212; --card-border: #444444; }
+        body[data-theme="profile"] { --bg-color: #0b141a; --container-bg: #111b21; --text-color: #e9edef; --primary-color: #00a884; --nav-bg: #202c33; --card-border: #222d34; }
+        body[data-theme="itworld"] { --bg-color: #e0f7fa; --container-bg: #ffffff; --text-color: #0f2a33; --primary-color: #0277bd; }
+        body[data-theme="dev"] { --bg-color: #0d1117; --container-bg: #161b22; --text-color: #c9d1d9; --primary-color: #58a6ff; --nav-bg: #0d1117; --card-border: #30363d; }
+        body[data-theme="mygov"] { --bg-color: #e8f5e9; --container-bg: #ffffff; --primary-color: #2e7d32; --text-color: #1b5e20; }
+        body[data-theme="default"] { --bg-color: #f0f2f5; --container-bg: #ffffff; --text-color: #333333; --primary-color: #1877f2; }
+        body[data-theme="map"] { --bg-color: #e8f0fe; --container-bg: #ffffff; --text-color: #202124; --primary-color: #1967d2; }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Kalpurush', sans-serif;
+            margin: 0;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .bengali-clear { font-family: 'Kalpurush', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.2px; }
+        .bengali-clear-dark { color: #ffffff; text-shadow: 0px 0px 2px rgba(255,255,255,0.35); }
+        .fancy-eng { font-family: 'Times New Roman', Times, serif; font-size: 18px; font-weight: bold; color: #1877f2; font-style: normal; }
+        .nav-btn.active .fancy-eng { color: #ffffff; }
+
+        /* Navigation Bar */
+        .nav-bar {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            background: var(--nav-bg);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 12px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            scrollbar-width: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-bar::-webkit-scrollbar { display: none; }
+
+        .nav-btn {
+            padding: 8px 18px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: 0.25s;
+            color: var(--text-color);
+            font-family: 'Kalpurush', sans-serif;
+        }
+        .nav-btn:hover { background: rgba(128,128,128,0.15); }
+        .nav-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .sidebar-toggle {
+            font-size: 24px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            margin-right: 10px;
+            padding: 5px 10px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1120px;
+            margin: 25px auto;
+            background: var(--container-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            min-height: 650px;
+            padding: 25px;
+            transition: background 0.4s ease;
+            position: relative;
+        }
+
+        .tab-content { display: none; animation: slideUp 0.35s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        input, textarea, button, select { font-family: 'Kalpurush', sans-serif; outline: none; }
+        .card {
+            border: 1px solid var(--card-border);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+
+        .btn-link {
+            display: inline-block;
+            padding: 9px 18px;
+            background: var(--primary-color);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 5px 5px 0 0;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-link:hover { opacity: 0.9; }
+
+        /* Sidebar & Modals */
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1999; }
+        .sidebar-menu {
+            position: fixed; top: 0; right: -320px; width: 300px; height: 100vh;
+            background: #1c1e21; color: #e4e6eb; z-index: 2000;
+            transition: 0.35s ease; padding: 20px; overflow-y: auto;
+            direction: rtl; box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+        }
+        .sidebar-menu.open { right: 0; }
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+
+        .modal {
+            display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #111b21; color: white; padding: 25px; border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5); z-index: 3000;
+            width: 92%; max-width: 560px; direction: rtl; max-height: 84vh; overflow-y: auto;
+        }
+        .modal input, .modal select { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #333; background: #222d34; color: white; }
+        .face-scan-btn { background: #3498db; color: white; padding: 10px; text-align: center; border-radius: 5px; cursor: pointer; margin-bottom: 10px; font-weight: bold; }
+
+        .editable-input {
+            background: rgba(255,255,255,0.06); border: 1px solid #8696a0; border-radius: 5px;
+            color: inherit; font-family: 'Kalpurush', inherit; font-size: 14px;
+            padding: 9px; width: 100%; margin-top: 5px; margin-bottom: 12px; font-weight: 700;
+        }
+
+        /* Sub Tabs */
+        .sub-tabs { display: flex; border-bottom: 2px solid var(--card-border); margin-bottom: 15px; overflow-x: auto; white-space: nowrap; gap: 6px; }
+        .sub-tab { padding: 10px 18px; cursor: pointer; font-weight: bold; opacity: 0.7; border-bottom: 3px solid transparent; }
+        .sub-tab.active { border-bottom-color: var(--primary-color); color: var(--primary-color); opacity: 1; }
+
+        /* Chat UI */
+        .chat-wrap { border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; height: 500px; border: 1px solid var(--card-border); background: #efeae2; }
+        .chat-header { display: flex; justify-content: space-between; align-items: center; background: var(--primary-color); color: white; padding: 12px 15px; }
+        .chat-box { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .msg-bubble { padding: 10px 14px; border-radius: 14px; max-width: 78%; word-break: break-word; font-size: 15px; font-weight: 600; line-height: 1.5; }
+        .msg-bubble.own { background: #dcf8c6; align-self: flex-end; color: #000; border-bottom-right-radius: 2px; }
+        .msg-bubble.other { background: #ffffff; align-self: flex-start; color: #000; border-bottom-left-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .chat-input-row { display: flex; padding: 10px; background: #f0f2f5; border-top: 1px solid #ddd; gap: 8px; }
+        .chat-input-row input { flex: 1; padding: 10px 15px; border-radius: 20px; border: 1px solid #ccc; font-size: 14px; }
+        .chat-input-row button { padding: 10px 20px; background: #25d366; color: white; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; }
+
+        /* Social Post Panel */
+        .post-creation-dark { background: #242526; color: #e4e6eb; border-radius: 12px; padding: 20px; direction: rtl; text-align: right; }
+        .post-btn-item { display: flex; align-items: center; gap: 8px; padding: 10px; cursor: pointer; border-radius: 8px; background: #3a3b3c; transition: 0.2s; font-size: 14px; }
+        .post-btn-item:hover { background: #4e4f50; }
+        .post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 12px; border-top: 1px solid #3a3b3c; padding-top: 12px; }
+
+        /* Rich Text Editor (Docs) */
+        .editor-toolbar { display: flex; gap: 8px; padding: 10px; background: #e8eaed; border-radius: 8px 8px 0 0; border: 1px solid #ccc; }
+        .editor-toolbar button { padding: 6px 14px; border: 1px solid #bbb; background: #fff; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .editor-area { min-height: 200px; padding: 15px; border: 1px solid #ccc; border-top: none; border-radius: 0 0 8px 8px; background: #fff; color: #222; outline: none; line-height: 1.6; }
+
+        /* Dark UI List (Profile) */
+        .dark-ui-panel { background: #111b21; color: #e9edef; padding: 20px; border-radius: 10px; direction: rtl; text-align: right; }
+        .dark-ui-item { display: flex; align-items: center; gap: 15px; padding: 14px 10px; border-bottom: 1px solid #222d34; cursor: pointer; border-radius: 6px; }
+        .dark-ui-item:hover { background: rgba(255,255,255,0.05); }
+
+        /* Console */
+        .server-console { background: #0d1117; color: #3fb950; font-family: monospace; padding: 15px; border-radius: 8px; height: 220px; overflow-y: auto; text-align: left; border: 1px solid #30363d; font-size: 13px; direction: ltr; }
+
+        /* Articles */
+        .article-card { background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 24px; color: #333; line-height: 1.7; }
+        .article-card h2, .article-card h3 { color: #1877f2; }
+        .article-card h4 { color: #2c3e50; margin: 14px 0 6px; }
+        .article-card a { color: #1877f2; text-decoration: none; font-weight: bold; }
+        .article-card a:hover { text-decoration: underline; color: #d35400; }
+        .article-card ul { padding-left: 22px; }
+
+        /* IT Service Cards */
+        .it-card-btn { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; text-align: center; border: 1px solid rgba(0,0,0,0.08); }
+        .it-card-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+
+        /* App Store Cards */
+        .store-card { background: #202124; color: #e8eaed; border-radius: 12px; padding: 20px; text-align: center; border: 1px solid #3c4043; }
+        .store-card:hover { border-color: #1877f2; }
+
+        /* Religion Links */
+        .religion-item { background: rgba(255,255,255,0.08); padding: 14px 18px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid #f1c40f; }
+        .religion-item a { color: #f1c40f; font-weight: bold; text-decoration: none; }
+        .religion-item a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body data-theme="home">
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Add Account Modal -->
+    <div class="modal" id="add-account-modal">
+        <h3 class="bengali-clear bengali-clear-dark" style="margin-top:0; border-bottom:1px solid #333; padding-bottom:10px;">إضافة حساب (Add Account)</h3>
+        <input placeholder="الاسم (Name)" type="text"/>
+        <div style="display:flex; gap:5px;">
+            <select id="country-codes" style="width: 38%; direction:ltr;"></select>
+            <input placeholder="رقم الهاتف (Phone)" style="width: 62%; direction:ltr; text-align:left;" type="tel"/>
+        </div>
+        <select>
+            <option>@gmail.com</option>
+            <option>@skm.com</option>
+        </select>
+        <div class="face-scan-btn" onclick="alert('Face Scan Active...')">📷 مسح الوجه (Face Scan)</div>
+        <input type="date"/>
+        <div style="display:flex; gap:10px; margin-top: 12px;">
+            <button onclick="document.getElementById('add-account-modal').style.display='none'" style="flex:1; padding:10px; background:#e74c3c; border:none; color:white; border-radius:5px; cursor:pointer; font-weight:bold;">إلغاء (Cancel)</button>
+            <button onclick="logToDev('New user account added to local database.'); alert('Account Saved!'); document.getElementById('add-account-modal').style.display='none'" style="flex:1; padding:10px; background:#00a884; border:none; color:#111b21; border-radius:5px; cursor:pointer; font-weight:bold;">حفظ (Save)</button>
+        </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-menu" id="sidebar-menu">
+        <div class="sidebar-header">
+            <h3 class="bengali-clear bengali-clear-dark" style="margin:0;">القائمة (Menu)</h3>
+            <div style="display:flex; gap:10px;">
+                <button onclick="document.getElementById('add-account-modal').style.display='block'" style="background:#00a884; color:#111b21; border:none; border-radius:50%; width:30px; height:30px; font-weight:bold; cursor:pointer; font-size:20px; line-height:0;">+</button>
+                <button onclick="toggleSidebar()" style="background:transparent; border:none; color:white; font-size:20px; cursor:pointer;">✖</button>
+            </div>
+        </div>
+
+        <div style="background: #242526; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px;">
+            <p style="margin: 0; color: #b0b3b8; font-size: 14px;">Total Website Visits</p>
+            <h2 id="visit-counter" style="margin: 5px 0; color: #00a884; font-size: 28px; font-family: 'Times New Roman', serif;">1,452,089</h2>
+            <button onclick="increaseVisits()" style="background: #1877f2; color: white; border: none; padding: 6px 15px; border-radius: 5px; cursor: pointer; margin-top: 8px;">Increase Visits</button>
+        </div>
+
+        <h4 class="bengali-clear" style="color: #b0b3b8;">اختصاراتك (Shortcuts)</h4>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:#242526; padding:15px; border-radius:10px; text-align:center; cursor:pointer;" onclick="openTab('chat','chat'); toggleSidebar();">👥 الأصدقاء</div>
+            <div style="background:#242526; padding:15px; border-radius:10px; text-align:center; cursor:pointer;" onclick="openTab('posts','default'); toggleSidebar();">👨‍👩‍👧‍👦 المجموعات</div>
+        </div>
+    </div>
+
+    <!-- Dark Mode Info Modal -->
+    <div class="modal" id="dark-mode-modal" style="direction:ltr; text-align:left; max-width: 600px;">
+        <h3 style="margin-top:0; border-bottom:1px solid #333; padding-bottom:10px; color:#1877f2;">ক্রোম ব্রাউজারে ডার্ক মোড (Dark Mode) ব্যবহার</h3>
+        <p style="font-size:14px; line-height:1.6;">ক্রোম ব্রাউজারের যেকোনো ওয়েবসাইটকে ডার্ক মোডে (Dark Mode) দেখার জন্য একটি ক্রোম এক্সটেনশন অথবা ব্রাউজারের লুকানো সেটিংস ব্যবহার করতে হবে।</p>
+        <h4 style="color:#00a884;">১. Dark Reader এক্সটেনশন (সবচেয়ে জনপ্রিয়)</h4>
+        <ul style="font-size:14px; padding-left:20px; line-height:1.6;">
+            <li>এটি সম্পূর্ণ বিনামূল্যে এবং ওপেন-সোর্স।</li>
+            <li>কোনো বিজ্ঞাপন দেখায় না এবং চোখের আরাম অনুযায়ী Brightness ও Contrast কাস্টমাইজ করা যায়।</li>
+        </ul>
+        <ol style="font-size:14px; padding-left:20px; line-height:1.6;">
+            <li>Chrome Web Store-এ যান।</li>
+            <li>Dark Reader লিখে খুঁজুন এবং Add to Chrome ক্লিক করুন।</li>
+        </ol>
+        <h4 style="color:#00a884;">২. বিকল্প পদ্ধতি (কোনো এক্সটেনশন ছাড়া)</h4>
+        <ol style="font-size:14px; padding-left:20px; line-height:1.6;">
+            <li>অ্যাড্রেস বারে <code>chrome://flags/#enable-force-dark</code> লিখে Enter দিন।</li>
+            <li>"Auto Dark Mode for Web Contents" অপশনটি Enabled করে Relaunch দিন।</li>
+        </ol>
+        <button onclick="document.getElementById('dark-mode-modal').style.display='none'" style="width:100%; padding:10px; background:#e74c3c; border:none; color:white; border-radius:5px; cursor:pointer; margin-top:10px; font-weight:bold;">Close</button>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <div class="nav-bar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <button class="nav-btn active" onclick="openTab('home', 'home', this)"><span class="fancy-eng">Home</span> / হোম</button>
+        <button class="nav-btn" onclick="openTab('chat', 'chat', this)"><span class="fancy-eng">Chat System</span> / চ্যাট ও চ্যানেল</button>
+        <button class="nav-btn" onclick="openTab('profile', 'profile', this)"><span class="fancy-eng">Profile Settings</span> / প্রোফাইল</button>
+        <button class="nav-btn" onclick="openTab('posts', 'default', this)"><span class="fancy-eng">Post Options</span> / সোশ্যাল পোস্ট</button>
+        <button class="nav-btn" onclick="openTab('dev', 'dev', this)"><span class="fancy-eng">Cloud &amp; Dev</span> / ডেভেলপার</button>
+        <button class="nav-btn" onclick="openTab('ecommerce', 'ecommerce', this)"><span class="fancy-eng">Marketplace</span> / ই-কমার্স</button>
+        <button class="nav-btn" onclick="openTab('itworld', 'itworld', this)"><span class="fancy-eng">IT World</span> / নিজস্ব সেবা</button>
+        <button class="nav-btn" onclick="openTab('music', 'music', this)"><span class="fancy-eng">Arabic Music</span> / মিউজিক</button>
+        <button class="nav-btn" onclick="openTab('payment', 'payment', this)"><span class="fancy-eng">Payment Gateway</span> / পেমেন্ট</button>
+        <button class="nav-btn" onclick="openTab('docs', 'docs', this)"><span class="fancy-eng">Docs &amp; News</span> / ডকস</button>
+        <button class="nav-btn" onclick="openTab('map', 'map', this)"><span class="fancy-eng">Map &amp; Meet</span> / ম্যাপ ও মিট</button>
+        <button class="nav-btn" onclick="openTab('religion', 'religion', this)"><span class="fancy-eng">Religions</span> / ধর্ম সমূহ</button>
+        <button class="nav-btn" onclick="openTab('apps', 'apps', this)"><span class="fancy-eng">Apps &amp; Games</span> / অ্যাপ স্টোর</button>
+        <button class="nav-btn" onclick="openTab('mygov', 'mygov', this)"><span class="fancy-eng">MyGov &amp; UN</span> / গভ ডটকম</button>
+        <button class="nav-btn" onclick="openTab('ai', 'ai', this)"><span class="fancy-eng">Google Gemini</span> / এআই</button>
+        <span onclick="document.getElementById('dark-mode-modal').style.display='block'" style="margin-left: auto; font-size: 20px; cursor: pointer; padding: 5px;" title="Dark Mode Theme &amp; Rules">🌓</span>
+    </div>
+
+    <div class="container">
+
+        <!-- 1. HOME TAB -->
+        <div class="tab-content active" id="home">
+            <div style="text-align: center; margin-bottom: 22px; background: #fff3cd; padding: 15px; border-radius: 10px; border: 1px solid #ffeeba;">
+                <span class="fancy-eng" style="color:#d35400; font-size:17px;">If a member is inactive for 10 consecutive days, they will be suspended. (Story upload recommended to stay active)</span><br/>
+                <b class="bengali-clear" style="color:#e67e22; margin-top:5px; display:inline-block;">কোনো সদস্য যদি লাগাতার দশ দিন একটিভ না থাকে তাকে সাসপেন্ড করা হবে। (একটিভ থাকার জন্য স্টোরি আপলোড করুন)</b>
+            </div>
+
+            <div class="article-card">
+                <h2><span class="fancy-eng">Contemporary Global &amp; National Crises</span> (সমসাময়িক বৈশ্বিক ও দেশীয় সংকট)</h2>
+                <p><strong>সমস্যা বিশ্লেষণ এবং উত্তরণের বিস্তারিত ও কার্যকর রূপরেখা</strong></p>
+
+                <h3>ভূমিকা</h3>
+                <p>বর্তমান বিশ্বে মানবসভ্যতা এক চরম সন্ধিক্ষণে দাঁড়িয়ে আছে। একদিকে প্রযুক্তিগত চরম উৎকর্ষ সাধিত হচ্ছে, অন্যদিকে সামাজিক, অর্থনৈতিক ও মানসিক নানা সংকটে মানুষ পর্যুদস্ত হচ্ছে। বাংলাদেশের মত উন্নয়নশীল দেশগুলোতে বেকারত্ব, দ্রব্যমূল্যের ঊর্ধ্বগতি, দুর্নীতি এবং দারিদ্র্যের মত সমস্যাগুলো প্রকট। আবার বৈশ্বিক প্রেক্ষাপটে জলবায়ু পরিবর্তন, অর্থনৈতিক মন্দা, এআই-এর প্রভাবে কর্মসংস্থানের ঝুঁকি, এবং যুদ্ধ-সংঘাতের মত বিষয়গুলো মানুষের স্বাভাবিক জীবনযাত্রাকে চরম ঝুঁকির মুখে ফেলে দিয়েছে।</p>
+
+                <h3>১. বাংলাদেশের অভ্যন্তরীণ সংকট ও সমাধানের রূপরেখা</h3>
+                <h4>১.১ দুর্নীতিমুক্ত সমাজ গঠন</h4>
+                <ul>
+                    <li><strong>প্রযুক্তি ও ই-গভর্নেন্সের পূর্ণাঙ্গ বাস্তবায়ন:</strong> সরকারি সেবাগুলোতে মানুষের সরাসরি উপস্থিতি যত কমানো যাবে, ঘুষ ও দুর্নীতির সুযোগ তত কমবে। ই-টেন্ডারিং, অনলাইন ট্যাক্স রিটার্ন, ডিজিটাল ভূমি ব্যবস্থাপনা এবং স্বয়ংক্রিয় সেবা প্রদান নিশ্চিত করতে হবে।</li>
+                    <li><strong>স্বচ্ছতা ও জবাবদিহিতা:</strong> দুর্নীতি দমন কমিশন (দুদক)-কে সম্পূর্ণ স্বাধীন, নিরপেক্ষ এবং জবাবদিহিমূলক প্রতিষ্ঠানে পরিণত করতে হবে। সরকারি ও বেসরকারি প্রতিটি খাতে তথ্য অধিকার আইনের কঠোর প্রয়োগ নিশ্চিত করতে হবে।</li>
+                    <li><strong>সামাজিক দৃষ্টিভঙ্গির পরিবর্তন:</strong> দুর্নীতিগ্রস্ত ব্যক্তিদের সামাজিকভাবে বয়কট করার সংস্কৃতি চালু করতে হবে। পরিবার ও শিক্ষাপ্রতিষ্ঠান থেকে শিশুদের সততা ও নৈতিকতার শিক্ষা দিতে হবে, যেন তারা বুঝতে পারে অসৎ উপায়ে অর্জিত সম্পদের চেয়ে সৎ উপায়ের দারিদ্র্যও অনেক সম্মানের।</li>
+                </ul>
+
+                <h4>১.২ দারিদ্র্য বিমোচন: যাকাত ও সুদমুক্ত অর্থায়ন</h4>
+                <p><strong>যাকাতের প্রাতিষ্ঠানিক ব্যবস্থাপনা:</strong> যাকাত শুধুমাত্র শাড়ি বা লুঙ্গি বিতরণের মধ্যে সীমাবদ্ধ রাখা অনুচিত। এটি মূলত সম্পদ পুনর্বণ্টন ও কর্মসংস্থান সৃষ্টির একটি ঐশী হাতিয়ার। এলাকাভিত্তিক ধনাঢ্য ব্যক্তিদের যাকাতের অর্থ একত্রিত করে 'যাকাত ফান্ড' গঠন করতে হবে। এই ফান্ডের মাধ্যমে দরিদ্র পরিবারগুলোকে স্বাবলম্বী করার জন্য সেলাই মেশিন, গবাদি পশু, ছোট দোকান বা কৃষিকাজের সরঞ্জাম কিনে দেওয়া যেতে পারে। উদ্দেশ্য হবে—যিনি আজ যাকাত নিচ্ছেন, তিনি যেন আগামী কয়েক বছরের মধ্যে যাকাত দেওয়ার যোগ্যতা অর্জন করেন।</p>
+                <ul>
+                    <li><strong>সুদমুক্ত ঋণ বা 'করজে হাসানা':</strong> ক্ষুদ্রঋণের চক্রবৃদ্ধি সুদ অনেক পরিবারকে নিঃস্ব করে দেয়। এর বিকল্প হিসেবে মসজিদ বা কমিউনিটি ভিত্তিক 'করজে হাসানা' (সুদমুক্ত ঋণ) তহবিল গঠন করা প্রয়োজন। ঋণগ্রহীতাদের সাথে ব্যবসায়িক অংশীদারিত্ব (লাভ-ক্ষতি শেয়ারিং) মডেলে কাজ করলে তারা সুদের মানসিক চাপ থেকে মুক্তি পাবে।</li>
+                    <li><strong>কর্মমুখী ও কারিগরি শিক্ষা:</strong> শুধু আর্থিক সহায়তা নয়, দরিদ্র জনগোষ্ঠীর জন্য বাস্তবমুখী দক্ষতা যেমন—প্লাম্বিং, ইলেকট্রনিক্স মেরামত, ড্রাইভিং বা ফ্রিল্যান্সিং প্রশিক্ষণের ব্যবস্থা করতে হবে।</li>
+                </ul>
+
+                <h3>২. বৈশ্বিক সংকট এবং নিরাপদ ও ঝুঁকিমুক্ত জীবন গঠন</h3>
+                <h4>২.১ অর্থনৈতিক সুরক্ষা ও ইমার্জেন্সি ফান্ড</h4>
+                <ul>
+                    <li><strong>আপৎকালীন তহবিল (Emergency Fund):</strong> প্রতিটি মানুষের উচিত তার মাসিক খরচের অন্তত ৬ থেকে ১২ মাসের সমপরিমাণ অর্থ সম্পূর্ণ আলাদা একটি ফান্ডে সঞ্চয় করে রাখা, যা কেবল চরম বিপদের দিনেই ব্যবহার করা হবে।</li>
+                    <li><strong>আয়ের একাধিক উৎস (Multiple Income Streams):</strong> একটি মাত্র চাকরির ওপর নির্ভর না করে পার্ট-টাইম কাজ, ফ্রিল্যান্সিং বা ছোট বিনিয়োগের মাধ্যমে আয়ের একাধিক উৎস তৈরি করতে হবে।</li>
+                </ul>
+
+                <h4>২.২ কৃত্রিম বুদ্ধিমত্তা (AI) ও কর্মসংস্থানের অনিশ্চয়তা</h4>
+                <p>এআই-এর দ্রুত প্রসারের ফলে অনেক গতানুগতিক পেশা হুমকির মুখে পড়ছে। নিজেকে এই প্রযুক্তিগত পরিবর্তনের সাথে খাপ খাওয়াতে 'কন্টিনিউয়াস লার্নিং' বা প্রতিনিয়ত নতুন দক্ষতা শেখার কোনো বিকল্প নেই। ডেটা অ্যানালাইসিস, প্রম্পট ইঞ্জিনিয়ারিং এবং এমন সব মানবিক দক্ষতা (যেমন: ইমোশনাল ইন্টেলিজেন্স, ক্রিয়েটিভিটি) অর্জন করতে হবে যা রোবট বা এআই করতে পারে না।</p>
+
+                <h4>২.৩ মানসিক স্বাস্থ্য সংকট ও সাইবার নিরাপত্তা</h4>
+                <p>ভুয়া খবর (Fake News) এবং সাইবার স্ক্যাম বর্তমানে বড় ধরনের মানসিক চাপ ও আর্থিক ক্ষতির কারণ। প্রতিটি অনলাইন অ্যাকাউন্টে টু-ফ্যাক্টর অথেনটিকেশন (2FA) চালু রাখা এবং তথ্য শেয়ার করার আগে তা বিশ্বস্ত মাধ্যম থেকে যাচাই করে নেওয়ার অভ্যাস গড়তে হবে। অতিরিক্ত সোশ্যাল মিডিয়া ব্যবহারের ফলে সৃষ্ট একাকীত্ব ও বিষণ্ণতা কাটাতে বাস্তব জীবনের সামাজিক সম্পর্কগুলো জোরদার করতে হবে।</p>
+
+                <h3>৩. যুদ্ধ ও সংঘাতপূর্ণ অঞ্চলে আতঙ্ক ও ট্রমা ব্যবস্থাপনা</h3>
+                <h4>৩.১ জরুরি নিরাপত্তা ও আত্মরক্ষা</h4>
+                <p><strong>জরুরি কিট (Emergency Kit):</strong> যুদ্ধাঞ্চলে বসবাসকারী প্রতিটি পরিবারের উচিত একটি ব্যাকপ্যাকে শুকনো খাবার, বিশুদ্ধ পানি, প্রয়োজনীয় ফার্স্ট-এইড ওষুধ এবং গুরুত্বপূর্ণ কাগজপত্র সবসময় প্রস্তুত রাখা, যেন যেকোনো মুহূর্তে নিরাপদ আশ্রয়ে সরে যাওয়া যায়। আক্রমণের সংকেত পাওয়ার সাথে সাথে ভূগর্ভস্থ শেল্টার বা নিরাপদ স্থানে আশ্রয় নেওয়া এবং রেড ক্রসের মত আন্তর্জাতিক সংস্থাগুলোর নির্দেশনা মেনে চলা অপরিহার্য।</p>
+
+                <h4>৩.২ মানসিক ট্রমা ও আতঙ্ক কমানোর উপায়</h4>
+                <ul>
+                    <li><strong>তথ্যপ্রবাহ নিয়ন্ত্রণ:</strong> সারাক্ষণ ধ্বংসযজ্ঞ ও নৃশংসতার খবর দেখলে মানসিক ট্রমা বহুগুণ বেড়ে যায়। তাই খবরের দিকে নজর রাখলেও তা একটি নির্দিষ্ট মাত্রায় সীমাবদ্ধ রাখা উচিত।</li>
+                    <li><strong>পারস্পরিক সহযোগিতা:</strong> একা না থেকে পরিবারের সদস্য ও প্রতিবেশীদের সাথে জোটবদ্ধ থাকা। সম্মিলিত শক্তি এবং একে অপরের প্রতি সহানুভূতি ভীতি কাটাতে বড় ভূমিকা রাখে।</li>
+                    <li><strong>শিশুদের সুরক্ষা:</strong> শিশুরা এই পরিস্থিতিতে সবচেয়ে বেশি ট্রমার শিকার হয়। বড়দের উচিত শিশুদের সামনে যথাসম্ভব শান্ত থাকা, তাদের নিরাপত্তা সম্পর্কে আশ্বস্ত করা এবং গল্প বা খেলায় ব্যস্ত রাখার চেষ্টা করা।</li>
+                    <li><strong>আধ্যাত্মিক বল:</strong> চরম অনিশ্চয়তায় প্রার্থনা ও সৃষ্টিকর্তার ওপর বিশ্বাস মানুষের মনে গভীর প্রশান্তি ও ধৈর্য ধারণের শক্তি জোগায়।</li>
+                </ul>
+
+                <h3>৪. শিশুদের মোবাইল আসক্তি নিয়ন্ত্রণ ও মেধার বিকাশ</h3>
+                <h4>৪.১ আসক্তি কমানোর কৌশল (Offline Activities)</h4>
+                <ul>
+                    <li><strong>পারিবারিক উদাহরণ (Lead by Example):</strong> বাচ্চারা বড়দের অনুকরণ করে। তাই বাচ্চাদের সামনে অভিভাবকদেরও নিজেদের স্মার্টফোন ব্যবহার কমিয়ে আনতে হবে।</li>
+                    <li><strong>সৃজনশীল খেলাধুলা (Creative Play):</strong> লেগো, ব্লকস, পাজল বা ক্লে দিয়ে নতুন কিছু বানানোর খেলা বাচ্চাদের চিন্তাশক্তি ও সমস্যা সমাধানের দক্ষতা (Problem-solving skill) বহুগুণে বাড়ায়।</li>
+                    <li><strong>বই পড়ার অভ্যাস:</strong> ছোটবেলা থেকেই গল্পের বই, সায়েন্স ফিকশন বা ছবির বইয়ের সাথে পরিচয় করিয়ে দিলে তাদের কল্পনাশক্তির বিকাশ ঘটে।</li>
+                    <li><strong>শারীরিক পরিশ্রম:</strong> প্রতিদিন বিকেলে মাঠে দৌড়াদৌড়ি, সাইকেল চালানো বা খেলাধুলা করা মস্তিষ্কের গঠন ও বিকাশের জন্য অত্যন্ত প্রয়োজনীয়।</li>
+                </ul>
+
+                <h4>৪.২ শিক্ষামূলক ওয়েবসাইট ও অ্যাপের ব্যবহার</h4>
+                <ul>
+                    <li><strong>Khan Academy Kids:</strong> ছোট বাচ্চাদের জন্য গণিত, লজিক ও রিডিং শেখার সম্পূর্ণ ফ্রি অ্যাপ।</li>
+                    <li><strong>ScratchJr:</strong> বাচ্চাদের জন্য ভিজ্যুয়াল কোডিং প্ল্যাটফর্ম—গেমস ও অ্যানিমেশন তৈরির মাধ্যমে ব্রেন স্টর্মিংয়ে সাহায্য করে।</li>
+                    <li><strong>Epic!:</strong> বাচ্চাদের ডিজিটাল লাইব্রেরি—হাজার হাজার শিক্ষামূলক অডিওবুক এবং গল্পের বই।</li>
+                    <li><strong>Duolingo ABC:</strong> মজার গেমসের মাধ্যমে ইংরেজি পড়া ও শব্দ শেখার দারুণ মাধ্যম।</li>
+                </ul>
+            </div>
+
+            <!-- Top Companies & Brands Directory -->
+            <div class="article-card">
+                <h2><span class="fancy-eng">Top Companies &amp; Brands</span> (বিশ্বের ও বাংলাদেশের শীর্ষ ব্র্যান্ড ডিরেক্টরি)</h2>
+                <p><strong>জুতা, ব্যবসা, প্রযুক্তি, ইসলামিক ফাইন্যান্স এবং শিক্ষা প্ল্যাটফর্মের ওয়েবসাইট তালিকা</strong></p>
+
+                <h3>১. বিশ্বের সেরা জুতা কোম্পানির ওয়েবসাইট</h3>
+                <div class="grid-2">
+                    <div>
+                        <h4>স্পোর্টস ও অ্যাথলেটিক ব্র্যান্ড</h4>
+                        <ul>
+                            <li><a href="https://www.nike.com" target="_blank">Nike</a></li>
+                            <li><a href="https://www.adidas.com" target="_blank">Adidas</a></li>
+                            <li><a href="https://www.puma.com" target="_blank">Puma</a></li>
+                            <li><a href="https://www.reebok.com" target="_blank">Reebok</a></li>
+                            <li><a href="https://www.underarmour.com" target="_blank">Under Armour</a></li>
+                        </ul>
+                        <h4>ক্যাজুয়াল ও স্ট্রিটওয়্যার</h4>
+                        <ul>
+                            <li><a href="https://www.skechers.com" target="_blank">Skechers</a></li>
+                            <li><a href="https://www.converse.com" target="_blank">Converse</a></li>
+                            <li><a href="https://www.vans.com" target="_blank">Vans</a></li>
+                            <li><a href="https://www.crocs.com" target="_blank">Crocs</a></li>
+                            <li><a href="https://www.birkenstock.com" target="_blank">Birkenstock</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>রানিং ও আউটডোর পারফরম্যান্স</h4>
+                        <ul>
+                            <li><a href="https://www.newbalance.com" target="_blank">New Balance</a></li>
+                            <li><a href="https://www.asics.com" target="_blank">Asics</a></li>
+                            <li><a href="https://www.hoka.com" target="_blank">HOKA</a></li>
+                            <li><a href="https://www.on-running.com" target="_blank">On Running</a></li>
+                            <li><a href="https://www.salomon.com" target="_blank">Salomon</a></li>
+                        </ul>
+                        <h4>ক্লাসিক, ফরমাল ও লেদার বুট</h4>
+                        <ul>
+                            <li><a href="https://www.clarks.com" target="_blank">Clarks</a></li>
+                            <li><a href="https://www.timberland.com" target="_blank">Timberland</a></li>
+                            <li><a href="https://www.drmartens.com" target="_blank">Dr. Martens</a></li>
+                            <li><a href="https://www.ecco.com" target="_blank">ECCO</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>২. বাংলাদেশের সেরা জুতা কোম্পানির ওয়েবসাইট</h3>
+                <div class="grid-2">
+                    <ul>
+                        <li><a href="https://apex4u.com" target="_blank">Apex</a></li>
+                        <li><a href="https://www.batabd.com" target="_blank">Bata Bangladesh</a></li>
+                        <li><a href="https://www.amarbay.com" target="_blank">Bay Emporium</a></li>
+                        <li><a href="https://orionfootwearltd.com" target="_blank">Orion Footwear</a></li>
+                        <li><a href="https://www.lottobd.com" target="_blank">Lotto Bangladesh</a></li>
+                    </ul>
+                    <ul>
+                        <li><a href="https://www.vibrantbd.com" target="_blank">Vibrant</a></li>
+                        <li><a href="https://stepfootwear.com" target="_blank">Step Footwear</a></li>
+                        <li>Walkar Footwear — <a href="https://othoba.com" target="_blank">Othoba.com</a></li>
+                        <li><a href="https://crescent.com.bd" target="_blank">Crescent Footwear</a></li>
+                    </ul>
+                </div>
+
+                <h3>৩. মুসলিম ও আলেম-উদ্যোক্তাদের জুতা কোম্পানি</h3>
+                <ul>
+                    <li><strong>Athari Wear:</strong> মুসলিম-মালিকানাধীন স্নিকার ও লাইফস্টাইল ব্র্যান্ড — <a href="https://athariwear.com" target="_blank">athariwear.com</a></li>
+                    <li><strong>Almanaar Islamic Store:</strong> হালাল চামড়ার জুতা ও চামড়ার মোজা — <a href="https://almanaar.co.uk" target="_blank">almanaar.co.uk</a></li>
+                    <li><strong>Arabian Shopping Zone:</strong> জেনুইন হালাল চামড়ার জুতা ও খুফ — <a href="https://arabianshoppingzone.com" target="_blank">arabianshoppingzone.com</a></li>
+                    <li><strong>SKM (এস কে এম):</strong> আলেমদের উদ্যোগে গঠিত প্রিমিয়াম খাঁটি চামড়ার জুতা — <a href="https://skmbd.com" target="_blank">skmbd.com</a></li>
+                    <li><strong>RS Leather BD:</strong> সফল আলেম উদ্যোক্তার অরিজিনাল চামড়ার জুতা ব্র্যান্ড</li>
+                    <li><strong>Runleatherbd:</strong> সততার সাথে অনলাইনে চামড়ার জুতা বিক্রির প্রতিষ্ঠান — <a href="https://runleatherbd.com" target="_blank">runleatherbd.com</a></li>
+                </ul>
+
+                <h3>৪. মুসলিম ও আলেম পরিচালিত অন্যান্য শীর্ষ প্ল্যাটফর্ম</h3>
+                <div class="grid-2">
+                    <div>
+                        <h4>ব্যাংকিং, ফাইন্যান্স ও ইনভেস্টমেন্ট</h4>
+                        <ul>
+                            <li><a href="https://www.meezanbank.com" target="_blank">Meezan Bank</a></li>
+                            <li><a href="https://www.wahed.com" target="_blank">Wahed Invest</a></li>
+                            <li><a href="https://www.alrajhibank.com.sa" target="_blank">Al Rajhi Bank</a></li>
+                            <li><a href="https://www.dib.ae" target="_blank">Dubai Islamic Bank</a></li>
+                        </ul>
+                        <h4>প্রযুক্তি, ট্রাভেল ও ডিজিটাল সার্ভিস</h4>
+                        <ul>
+                            <li><a href="https://www.halalbooking.com" target="_blank">HalalBooking</a></li>
+                            <li><a href="https://www.muslimpro.com" target="_blank">Muslim Pro</a></li>
+                            <li><a href="https://www.bayyinahtv.com" target="_blank">Bayyinah Institute</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>ই-কমার্স ও মোডেস্ট ফ্যাশন</h4>
+                        <ul>
+                            <li><a href="https://www.modanisa.com" target="_blank">Modanisa</a></li>
+                            <li><a href="https://eastessence.com" target="_blank">East Essence</a></li>
+                            <li><a href="https://www.daganghalal.com" target="_blank">DagangHalal</a></li>
+                        </ul>
+                        <h4>প্রকাশনী, গবেষণা ও খাদ্য (FMCG)</h4>
+                        <ul>
+                            <li><a href="https://darussalam.com" target="_blank">Darussalam Publications</a></li>
+                            <li><a href="https://www.iiph.com" target="_blank">IIPH</a></li>
+                            <li><a href="https://guardianpub.com" target="_blank">Guardian Publications</a></li>
+                            <li><a href="https://www.almarai.com" target="_blank">Almarai</a> | <a href="https://www.indofood.com" target="_blank">Indofood</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. CHAT SYSTEM TAB -->
+        <div class="tab-content" id="chat">
+            <h2>💬 চ্যাট ও চ্যানেল (الدردشات / قناة / إدارة المجموعة)</h2>
+            <div class="sub-tabs">
+                <div class="sub-tab active" onclick="switchChatRoom('Development Group', this)">👥 Development Group</div>
+                <div class="sub-tab" onclick="switchChatRoom('قناة (Channel)', this)">📢 قناة (Channel)</div>
+                <div class="sub-tab" onclick="switchChatRoom('إدارة المجموعة (Group Settings)', this)">⚙️ Group Settings</div>
+            </div>
+            <div class="chat-wrap">
+                <div class="chat-header">
+                    <b id="chat-room-title">👥 Development Group</b>
+                    <div style="display:flex; gap:12px; font-size:18px; cursor:pointer;">
+                        <span title="Audio Call" onclick="alert('Audio Call started...')">📞</span>
+                        <span title="Video Call" onclick="alert('Video Call started...')">📹</span>
+                        <span title="Members" onclick="alert('Members Panel opened')">👥</span>
+                        <span title="Screen Share" onclick="window.open('https://skinshare6.blogspot.com/?m=1','_blank')">💻</span>
+                    </div>
+                </div>
+                <div class="chat-box" id="chat-box">
+                    <div class="msg-bubble other">
+                        ‏شكرا لك على تواصلك مع................. اسم...... . من فضلك أخبرنا كيف يمكننا خدمتك؟
+                    </div>
+                    <div class="msg-bubble other">
+                        সম্মানিত গ্রাহক,<br/>
+                        আসসালামু আলাইকুম,<br/>
+                        আপনাকে কীভাবে সাহায্য করতে পারি... বলুন ?<br/>
+                        আগামী কিছুক্ষণ এর মধ্যে আমাদের প্রতিনিধি আপনার সাথে যোগাযোগ করবে।.... নাম.... এর সাথে থাকার জন্য ধন্যবাদ।
+                    </div>
+                    <div class="msg-bubble other">
+                        كَيْفَ حَالُكَ؟ مَرْحَبًا يَا ايها العزيز ! .... ‏شكراً لك على رسالتك. نحن لسنا متوفرين في الوقت الحالي، ولكننا سنرد عليك في أسرع وقت ممكن.
+                    </div>
+                </div>
+                <div class="chat-input-row">
+                    <input id="chat-input" placeholder="মেসেজ টাইপ করুন..." type="text" onkeypress="if(event.key==='Enter') sendChat()"/>
+                    <button onclick="sendChat()">পাঠান</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PROFILE SETTINGS TAB -->
+        <div class="tab-content" id="profile">
+            <h2>👤 প্রোফাইল সেটিংস (الملف الشخصي)</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <label>নাম (Full Name):</label>
+                    <input class="editable-input" id="prof-name" placeholder="আপনার নাম লিখুন..." type="text"/>
+                    <label>ফোন নম্বর (Phone Number):</label>
+                    <input class="editable-input" id="prof-phone" placeholder="+8801XXXXXXXXX" type="tel"/>
+                    <label>ইমেইল (Email Address):</label>
+                    <input class="editable-input" id="prof-email" placeholder="example@gmail.com" type="email"/>
+                    <label>📍 Location:</label>
+                    <input class="editable-input" id="prof-location" placeholder="Narsingdi Sadar, Dhaka, Bangladesh" type="text"/>
+                    <label>🎂 تاريخ الميلاد (Date of Birth):</label>
+                    <input class="editable-input" id="prof-dob" type="date"/>
+                    <button class="btn-link" onclick="saveProfile()" style="width:100%; background:#00a884; color:#111b21;">তথ্য সংরক্ষণ করুন</button>
+                </div>
+                <div class="dark-ui-panel">
+                    <div class="dark-ui-item" onclick="logToDev('Opened Personal Profile')"><span>👤</span> <b>الملف الشخصي (Personal)</b></div>
+                    <div class="dark-ui-item" onclick="logToDev('Opened Business Profile')"><span>💼</span> <b>نشاط تجاري (Business)</b></div>
+                    <div class="dark-ui-item" onclick="logToDev('Opened Catalog Add')"><span>🗂️</span> <b>الكتالوج (Catalog Add)</b></div>
+                    <div class="dark-ui-item" onclick="logToDev('Opened Tools')"><span>🛠️</span> <b>الأدوات (Tools)</b></div>
+                    <div class="dark-ui-item" onclick="logToDev('Opened Settings')"><span>⚙️</span> <b>الإعدادات (Settings)</b></div>
+                    <div class="dark-ui-item" onclick="logToDev('Opened Personal Details')"><span>📝</span> <b>التفاصيل الشخصية (Details)</b></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. SOCIAL POST TAB -->
+        <div class="tab-content" id="posts">
+            <h2>📝 অ্যাডভান্সড সোশ্যাল পোস্ট</h2>
+            <p style="opacity:0.8;">(Minimum 100 followers required)</p>
+            <div class="post-creation-dark">
+                <textarea id="social-post-text" placeholder="بم تفكر؟ (আপনার মনে কী চলছে?)" style="width:100%; min-height:110px; background:#3a3b3c; color:#fff; border:none; border-radius:8px; padding:12px; font-size:16px;"></textarea>
+                <div class="post-grid">
+                    <div class="post-btn-item" onclick="addPostTag('🖼️ Photo/Video')">🖼️ صورة/فيديو (Photo/Video)</div>
+                    <div class="post-btn-item" onclick="addPostTag('👤 Tag People')">👤 إشارة إلى الأشخاص (Tag People)</div>
+                    <div class="post-btn-item" onclick="addPostTag('🔴 Live Video')">🔴 فيديو بث مباشر (Live Video)</div>
+                    <div class="post-btn-item" onclick="addPostTag('📍 Check-in')">📍 دخول (Check-in)</div>
+                    <div class="post-btn-item" onclick="addPostTag('🎨 Bg Color')">🎨 لون الخلفية (Bg Color)</div>
+                    <div class="post-btn-item" onclick="addPostTag('😊 Feelings')">😊 شعور/نشاط (Feelings)</div>
+                    <div class="post-btn-item" onclick="addPostTag('📷 Camera')">📷 كاميرا (Camera)</div>
+                    <div class="post-btn-item" onclick="addPostTag('🎞️ GIFs')">🎞️ صورة GIF (GIFs)</div>
+                    <div class="post-btn-item" onclick="addPostTag('📊 Poll')">📊 استطلاع رأي (Poll)</div>
+                    <div class="post-btn-item" onclick="addPostTag('🎵 Music')">🎵 موسيقى (Music)</div>
+                    <div class="post-btn-item" onclick="addPostTag('💬 Receive Msgs')">💬 تلقي الرسائل (Receive Msgs)</div>
+                    <div class="post-btn-item" onclick="addPostTag('🟢 WhatsApp')">🟢 رسائل على واتساب (WhatsApp)</div>
+                    <div class="post-btn-item" onclick="addPostTag('📞 Receive Calls')">📞 تلقي مكالمات (Receive Calls)</div>
+                    <div class="post-btn-item" onclick="addPostTag('🚩 Life Event')">🚩 حدث شخصي (Life Event)</div>
+                    <div class="post-btn-item" onclick="addPostTag('😍 Avatar')">😍 الأفاتار الخاص بك (Avatar)</div>
+                </div>
+                <button onclick="publishPost()" style="width:100%; margin-top:15px; padding:12px; background:#1877f2; color:#fff; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer;">نشر (Post)</button>
+            </div>
+            <div id="published-posts-list" style="margin-top:18px;"></div>
+        </div>
+
+        <!-- 5. CLOUD & DEV CONSOLE TAB -->
+        <div class="tab-content" id="dev">
+            <h2>💻 রিয়েলটাইম ক্লাউড ও ডেভেলপার কনসোল</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>সার্ভিস স্ট্যাটাস</h3>
+                    <p>ওয়েবহোস্টিং: <b style="color: #3fb950;">GitHub Pages Live</b></p>
+                    <p>সার্ভার রেসপন্স: <b style="color: #3fb950;">200 OK (0ms latency)</b></p>
+                    <p>সক্রিয় সেবা মডিউল: <b style="color: #58a6ff;">18 Integrated IT Features</b></p>
+                    <button onclick="clearConsole()" class="btn-link" style="background:#238636;">লগ পরিষ্কার করুন</button>
+                </div>
+                <div class="card">
+                    <h3>লাইভ কনসোল আউটপুট</h3>
+                    <div class="server-console" id="server-console">
+                        [System] Hub initialized successfully.<br/>
+                        [Network] Static assets loaded from GitHub Pages.<br/>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. E-COMMERCE / MARKETPLACE TAB -->
+        <div class="tab-content" id="ecommerce">
+            <h2>🛒 ই-কমার্স ও মার্কেটপ্লেস হাব</h2>
+            <div class="grid-3">
+                <div class="card it-card-btn" onclick="window.open('https://itmarket2.blogspot.com/','_blank')">
+                    <h1>🛒</h1><h3>আইটি মার্কেটপ্লেস</h3><p>গ্লোবাল পণ্য ও সেবা</p>
+                </div>
+                <div class="card it-card-btn" onclick="window.open('https://bdmarketplace1.blogspot.com/','_blank')">
+                    <h1>🇧🇩</h1><h3>বিডি মার্কেটপ্লেস</h3><p>দক্ষিণ এশিয়া প্যাসিফিক ও বাংলাদেশীদের জন্য</p>
+                </div>
+                <div class="card it-card-btn" onclick="window.open('https://itadsplatform.blogspot.com/','_blank')">
+                    <h1>📢</h1><h3>আইটি এডস</h3><p>বিজ্ঞাপন ও প্রমোশন প্ল্যাটফর্ম</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. IT WORLD (18 OWN SERVICES + ECOSYSTEM INTRO) -->
+        <div class="tab-content" id="itworld">
+            <h2>🌐 IT World — নিজস্ব ১৮টি ডিজিটাল সেবা</h2>
+            <div style="text-align:center; margin-bottom:20px;">
+                <a href="https://itapps3.blogspot.com/" target="_blank" style="display:inline-block; text-decoration:none; background:#d35400; color:white; padding:12px 25px; border-radius:8px; font-size:16px; font-weight:bold; box-shadow:0 4px 6px rgba(0,0,0,0.1);">📚 আপডেট লাইব্রেরি (Update Library)</a>
+            </div>
+
+            <div class="article-card" style="background:#f4fbff; border-left:5px solid #0277bd;">
+                <h3 style="margin-top:0;">🚀 ডিজিটাল বিপ্লবে স্বাগতম! অত্যাধুনিক "আইটি (IT) প্ল্যাটফর্ম" ইকোসিস্টেম</h3>
+                <p>গুগলের মতো এক ছাতার নিচে আপনার দৈনন্দিন জীবনের সব ডিজিটাল এবং প্রাত্যহিক প্রয়োজন মেটাতে আমরা তৈরি করেছি এক অনন্য, আধুনিক এবং স্বয়ংসম্পূর্ণ ডিজিটাল ইকোসিস্টেম।</p>
+                <ul>
+                    <li>✉️ <strong>আইটি মেইল (IT Mail):</strong> পার্সোনাল ও কর্পোরেট যোগাযোগের জন্য ১০০% নিরাপদ ইমেইল সার্ভিস এবং এইচডি ভিডিও মিটিং সুবিধা।</li>
+                    <li>🔍 <strong>আইটি সার্চ ইঞ্জিন:</strong> অ্যাড-ব্লকার ও ডার্ক মোড যুক্ত ফাস্ট ও সিকিউর ব্রাউজিং অভিজ্ঞতা।</li>
+                    <li>🗺️ <strong>আইটি ম্যাপ এন্ড আর্থ:</strong> রিয়েল-টাইম লোকেশন, স্ট্রিট ভিউ এবং টেরেইন ম্যাপ।</li>
+                    <li>🛒 <strong>গ্লোবাল মার্কেট হাব:</strong> খাদ্য, বস্ত্র, চিকিৎসা, শিক্ষা—সব মৌলিক সামগ্রী এবং স্পেশালিস্ট ডাক্তার কনসালটেশন এখন এক ঠিকানায়!</li>
+                    <li>▶️ <strong>আইটি টিউব:</strong> বিনোদন, শিক্ষা এবং ইসলামিক কনটেন্টসহ হাজারো প্রিমিয়াম ভিডিওর ভাণ্ডার।</li>
+                    <li>📱 <strong>অ্যাপ মার্কেটপ্লেস:</strong> জনপ্রিয় ও প্রিমিয়াম অ্যাপস, সফটওয়্যার এবং গেমসের বিশাল কালেকশন।</li>
+                    <li>📝 <strong>আইটি শীটস-ডক্স ও পিডিএফ:</strong> ডকুমেন্ট তৈরি, স্প্রেডশীট ম্যানেজমেন্ট এবং পিডিএফ এডিটিং।</li>
+                    <li>📰 <strong>আইটি মিডিয়া:</strong> দেশ-বিদেশের সর্বশেষ খবর, প্রযুক্তির আপডেট এবং প্রয়োজনীয় আর্টিকেলের হাব।</li>
+                </ul>
+                <p><strong>📧 সাপোর্ট মেইল:</strong> ITMail@Gmail.com | <strong>🏘️ ঠিকানা:</strong> Narsingdi Sadar, Dhaka, Bangladesh, Asia, Earth | <strong>📞 হটলাইন ও হোয়াটসঅ্যাপ:</strong> (পরবর্তীতে প্রকাশিতব্য)</p>
+                <p><a href="https://itworldplatform.blogspot.com/" target="_blank">🔹 আইটি প্ল্যাটফর্ম পোর্টাল ভিজিট করুন</a></p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card it-card-btn" onclick="logToDev('Opening IT Platform Portal...'); window.open('https://itworldplatform.blogspot.com/', '_blank')" style="background:#e3f2fd; color:#0d47a1;"><h1>🚀</h1><h3>১. আইটি প্ল্যাটফর্ম পোর্টাল</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Opening IT Web View...'); window.open('https://itwebviewfacebooktelegrambillibili1.blogspot.com/?m=1', '_blank')" style="background:#ede7f6; color:#512da8;"><h1>📲</h1><h3>২. আইটি ওয়েব ভিউ (IT Web View)</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Launching IT Browser...'); window.open('https://itworld65.blogspot.com/', '_blank')" style="background:#e3f2fd; color:#1565c0;"><h1>🌐</h1><h3>৩. ITব্রাউজার (IT Browser)</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Launching IT App Store...'); window.open('https://itappsstore.blogspot.com/?m=1', '_blank')" style="background:#e8f5e9; color:#2e7d32;"><h1>📲</h1><h3>৪. ITএপ স্টোর (IT App Store)</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Launching IT Mail module...'); window.open('https://itmail87.blogspot.com/?m=1', '_blank')" style="background:#fce4ec; color:#c2185b;"><h1>✉️</h1><h3>৫. ITmail (IT Mail)</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Launching IT Tube module...'); window.open('https://ittube43.blogspot.com/', '_blank')" style="background:#fff3e0; color:#e65100;"><h1>📺</h1><h3>৬. আইটিটিউব (IT Tube)</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Opening IT Media module...'); window.open('https://itsocial21.blogspot.com/', '_blank')" style="background:#e1f5fe; color:#0288d1;"><h1>📡</h1><h3>৭. আইটি মিডিয়া (IT Media)</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Launching IT Map & Earth...'); window.open('https://itmaps3.blogspot.com/?m=1', '_blank')" style="background:#e8eaf6; color:#4a148c;"><h1>🌍</h1><h3>৮. আইটি ম্যাপ এন্ড আর্থ</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Launching IT Global Payment module...'); window.open('https://itpaymentgatewaymethod.blogspot.com/', '_blank')" style="background:#e0f2f1; color:#006064;"><h1>💳</h1><h3>৯. আইটি গ্লোবাল পেমেন্ট গেটওয়ে</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Launching IT Sheets & Docs...'); window.open('https://itsheetsanddogsandpdf.blogspot.com/?zx=f49caa70c39b592b', '_blank')" style="background:#f3e5f5; color:#311b92;"><h1>📄</h1><h3>১০. আইটি শীটস-ডক্স ও পিডিএফ</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Launching IT Marketplace...'); window.open('https://itmarket2.blogspot.com/', '_blank')" style="background:#fbe9e7; color:#880e4f;"><h1>🛒</h1><h3>১১. আইটি মার্কেটপ্লেস</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Opening IT Roots Guideline...'); window.open('https://itrootsguideline.blogspot.com/?m=1', '_blank')" style="background:#eefeeb; color:#1b5e20;"><h1>🧭</h1><h3>১২. আইটি রুটস গাইডলাইন</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Opening IT eSIM in Apple...'); window.open('https://itesim.blogspot.com/', '_blank')" style="background:#e0f7fa; color:#00695c;"><h1>📶</h1><h3>১৩. আইটি ই সিম ইন অ্যাপল</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Opening BD Marketplace...'); window.open('https://bdmarketplace1.blogspot.com/', '_blank')" style="background:#ffebee; color:#b71c1c;"><h1>🇧🇩</h1><h3>১৪. বিডি মার্কেটপ্লেস</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Opening IT Ads...'); window.open('https://itadsplatform.blogspot.com/', '_blank')" style="background:#fbe9e7; color:#d84315;"><h1>📢</h1><h3>১৫. আইটি এডস (IT Ads)</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Opening IT Screen Share...'); window.open('https://skinshare6.blogspot.com/?m=1', '_blank')" style="background:#e8eaf6; color:#283593;"><h1>💻</h1><h3>১৬. আইটি স্ক্রিন শেয়ার</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Opening IT Profession Ideas...'); window.open('https://professionideas10.blogspot.com/?m=0', '_blank')" style="background:#fff8e1; color:#f57f17;"><h1>💡</h1><h3>১৭. আইটি পেশা আইডিয়া</h3></div>
+                <div class="card it-card-btn" onclick="logToDev('Opening IT Messenger...'); window.open('https://bayzedahmod-crypto.github.io/cecure-chat-app/', '_blank')" style="background:#e1f5fe; color:#0277bd;"><h1>💬</h1><h3>১৮. আইটি মেসেঞ্জার</h3></div>
+            </div>
+        </div>
+
+        <!-- 8. MUSIC TAB -->
+        <div class="tab-content" id="music">
+            <h2>🎵 Arabic Music / অনলাইন মিউজিক প্লেয়ার</h2>
+            <div id="music-list" style="max-height: 250px; overflow-y: auto; border: 1px solid var(--card-border); border-radius: 8px; padding: 10px; margin-bottom: 15px;"></div>
+            <div style="background: #202020; color: #fff; padding: 15px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;">
+                <b id="now-playing-title">তালিকা থেকে গান নির্বাচন করুন</b>
+                <button id="play-pause-btn" onclick="togglePlay()" style="background: #1db954; border: none; color: white; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 18px;">▶</button>
+            </div>
+        </div>
+
+        <!-- 9. PAYMENT GATEWAY TAB -->
+        <div class="tab-content" id="payment">
+            <h2>💳 পেমেন্ট গেটওয়ে (Payment Gateway)</h2>
+            <div class="card">
+                <p>নিরাপদ আন্তর্জাতিক ও দেশীয় লেনদেনের জন্য IT Global Payment Gateway ব্যবহার করুন।</p>
+                <a class="btn-link" href="https://itpaymentgatewaymethod.blogspot.com/" target="_blank" style="color:#000;">IT Global Payment Gateway খুলুন</a>
+            </div>
+        </div>
+
+        <!-- 10. DOCS & NEWS TAB -->
+        <div class="tab-content" id="docs">
+            <h2>📄 অ্যাডভান্সড ডকস ও নিউজ</h2>
+            <div class="editor-toolbar">
+                <button onclick="document.execCommand('bold',false,null)"><b>B</b></button>
+                <button onclick="document.execCommand('italic',false,null)"><i>I</i></button>
+                <button onclick="document.execCommand('underline',false,null)"><u>U</u></button>
+                <a class="btn-link" href="https://www.bbc.com/bengali" target="_blank" style="margin:0 0 0 auto; background:#b80000; padding:6px 14px;">BBC News (বাংলা) সাইটে যান</a>
+            </div>
+            <div class="editor-area" contenteditable="true">এখানে আপনার ডকুমেন্ট বা নোট লিখুন...</div>
+            <div style="margin-top:15px;">
+                <a class="btn-link" href="https://itsheetsanddogsandpdf.blogspot.com/?zx=f49caa70c39b592b" target="_blank">IT Sheets, Docs &amp; PDF খুলুন</a>
+            </div>
+        </div>
+
+        <!-- 11. MAP & MEET TAB -->
+        <div class="tab-content" id="map">
+            <h2>🌍 ম্যাপ ও মিট (Map &amp; Meet)</h2>
+            <div class="card">
+                <p>রিয়েল-টাইম লোকেশন, স্ট্রিট ভিউ এবং টেরেইন ম্যাপের জন্য নিচের বাটনে ক্লিক করুন।</p>
+                <a class="btn-link" href="https://itmaps3.blogspot.com/?m=1" target="_blank">IT Maps &amp; Earth খুলুন</a>
+            </div>
+        </div>
+
+        <!-- 12. RELIGIONS TAB -->
+        <div class="tab-content" id="religion">
+            <h2>🕌 ধর্ম সমূহ (Religions)</h2>
+            <div class="religion-item">
+                <b>কাহাফ গার্ড ওয়েবসাইট ভিজিট করুন:</b><br/>
+                <a href="https://www.google.com/search?q=Qahaf+Guard" target="_blank">Visit Qahaf Guard</a>
+            </div>
+            <div class="religion-item">
+                <b>দারুল উলুম দেওবন্দ অফিসিয়াল ওয়েবসাইট:</b><br/>
+                <a href="https://darululoom-deoband.com/" target="_blank">Visit Darul Uloom Deoband</a>
+            </div>
+            <div class="religion-item">
+                <b>বিশ্বের প্রধান ধর্মীয় ও গবেষণামূলক ওয়েবসাইট:</b><br/>
+                <span>Adherents.com হলো পৃথিবীর সকল ধর্মাবলম্বীদের তথ্য, জনসংখ্যা এবং পরিসংখ্যান জানার জন্য সবচেয়ে বিস্তৃত ও সেরা ওয়েবসাইট।</span>
+            </div>
+            <div class="religion-item">
+                <b>ধর্মীয় গবেষণা ও তুলনামূলক আলোচনা:</b>
+                <ul>
+                    <li>আল-আজহার মূল পোর্টাল ও বিদেশী ছাত্র ভর্তি (بوابة الأزهر الإلكترونية) — <a href="https://www.azhar.eg/" target="_blank">Visit Al-Azhar Portal</a></li>
+                    <li><a href="https://www.pewresearch.org/topic/religion/" target="_blank">Pew Research Center (Religion)</a></li>
+                    <li><a href="https://ochs.org.uk/" target="_blank">Oxford Centre for Hindu Studies</a> / <a href="https://www.oxcis.ac.uk/" target="_blank">Oxford Centre for Islamic Studies</a></li>
+                </ul>
+            </div>
+            <div class="religion-item">
+                <b>পবিত্র গ্রন্থ ও অনুবাদ (বহু-ধর্মীয় সাপোর্ট):</b>
+                <ul>
+                    <li><a href="https://quran.com/" target="_blank">Quran.com</a></li>
+                    <li><a href="https://www.biblegateway.com/" target="_blank">BibleGateway.com</a></li>
+                    <li><a href="https://www.sefaria.org/" target="_blank">Sefaria.org</a></li>
+                    <li><a href="https://vedabase.io/" target="_blank">Vedabase.io</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 13. APPS & GAMES TAB -->
+        <div class="tab-content" id="apps">
+            <h2>📱 গেমস ও অ্যাপস (Play Store Connected)</h2>
+            <div class="grid-4">
+                <div class="store-card">
+                    <h1>📌</h1>
+                    <h3>Pinterest</h3>
+                    <p style="font-size:13px; opacity:0.8;">التطبيق يتضمن إعلانات</p>
+                    <button class="btn-link" onclick="window.open('https://play.google.com/store/apps/details?id=com.pinterest','_blank')">تثبيت (Install)</button>
+                </div>
+                <div class="store-card">
+                    <h1>🚆</h1>
+                    <h3>Train Simulator BD</h3>
+                    <p style="font-size:13px; opacity:0.8;">Rahamat Studio</p>
+                    <button class="btn-link" onclick="window.open('https://play.google.com/store/search?q=Train+Simulator+BD&c=apps','_blank')">تثبيت (Install)</button>
+                </div>
+                <div class="store-card">
+                    <h1>♟️</h1>
+                    <h3>Chess.com</h3>
+                    <p style="font-size:13px; opacity:0.8;">Play Chess Online</p>
+                    <button class="btn-link" onclick="window.open('https://www.chess.com/','_blank')">Play Now</button>
+                </div>
+                <div class="store-card">
+                    <h1>💡</h1>
+                    <h3>Brilliant</h3>
+                    <p style="font-size:13px; opacity:0.8;">Learn interactively</p>
+                    <button class="btn-link" onclick="window.open('https://brilliant.org/','_blank')">Learn Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14. MYGOV & UN TAB -->
+        <div class="tab-content" id="mygov">
+            <h2>🏛️ মাই গভ ও গ্লোবাল গভর্নমেন্ট ডিরেক্টরি (Gov.com)</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Government Directories</h3>
+                    <a class="btn-link" href="https://publicadministration.un.org/egovkb/" target="_blank">UN e-Gov Country URLs</a>
+                    <a class="btn-link" href="https://www.usa.gov/" target="_blank">Global Gov Directory</a>
+                    <a class="btn-link" href="https://www.gsma.com/" target="_blank">GSMA Official Website</a>
+                </div>
+                <div class="card">
+                    <h3>মাই গভ (বাংলাদেশ)</h3>
+                    <a class="btn-link" href="https://www.mygov.bd/" target="_blank">MyGov BD</a>
+                    <a class="btn-link" href="https://services.nidw.gov.bd/" target="_blank">NID সার্ভিস</a>
+                    <a class="btn-link" href="https://www.epassport.gov.bd/" target="_blank">পাসপোর্ট সার্ভিস</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15. GOOGLE GEMINI AI TAB -->
+        <div class="tab-content" id="ai">
+            <h2>🤖 Google Gemini AI</h2>
+            <div class="card">
+                <p>আর্টিফিশিয়াল ইন্টেলিজেন্স অ্যাসিস্ট্যান্ট চালু করুন।</p>
+                <a class="btn-link" href="https://gemini.google.com/app" target="_blank" style="background:#0088ff;">Gemini ওপেন করুন</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Hidden Audio Player -->
+    <audio id="audio-player"></audio>
+
+    <script>
+        function openTab(tabId, theme, btn) {
+            document.body.setAttribute('data-theme', theme);
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            const activeTab = document.getElementById(tabId);
+            if (activeTab) activeTab.classList.add('active');
+            if (btn) btn.classList.add('active');
+            logToDev(`Tab switched to: ${tabId.toUpperCase()}`);
+        }
+
+        function toggleSidebar() {
+            const menu = document.getElementById('sidebar-menu');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isOpen = menu.classList.toggle('open');
+            overlay.style.display = isOpen ? 'block' : 'none';
+        }
+
+        function increaseVisits() {
+            const el = document.getElementById('visit-counter');
+            if (!el) return;
+            let num = parseInt(el.innerText.replace(/,/g, ''), 10) || 1452089;
+            num += 1;
+            el.innerText = num.toLocaleString('en-US');
+            localStorage.setItem('site_visits', num);
+            logToDev(`Visit counter incremented to: ${num}`);
+        }
+
+        function initCountryCodes() {
+            const select = document.getElementById('country-codes');
+            if (!select) return;
+            const codes = [
+                { label: 'BD (+880)', val: '+880' },
+                { label: 'IN (+91)', val: '+91' },
+                { label: 'PK (+92)', val: '+92' },
+                { label: 'SA (+966)', val: '+966' },
+                { label: 'AE (+971)', val: '+971' },
+                { label: 'US (+1)', val: '+1' },
+                { label: 'UK (+44)', val: '+44' }
+            ];
+            select.innerHTML = codes.map(c => `<option value="${c.val}">${c.label}</option>`).join('');
+        }
+
+        function logToDev(msg) {
+            const consoleBox = document.getElementById('server-console');
+            if (consoleBox) {
+                const time = new Date().toLocaleTimeString();
+                consoleBox.innerHTML += `[${time}] ${msg}<br/>`;
+                consoleBox.scrollTop = consoleBox.scrollHeight;
+            }
+        }
+        function clearConsole() {
+            document.getElementById('server-console').innerHTML = '[System] Logs cleared.<br/>';
+        }
+
+        function switchChatRoom(name, el) {
+            document.getElementById('chat-room-title').innerText = name;
+            document.querySelectorAll('#chat .sub-tab').forEach(t => t.classList.remove('active'));
+            if (el) el.classList.add('active');
+            logToDev(`Chat room switched to: ${name}`);
+        }
+
+        function sendChat() {
+            const input = document.getElementById('chat-input');
+            const chatBox = document.getElementById('chat-box');
+            if (input && input.value.trim() !== '') {
+                const text = input.value.trim();
+                chatBox.insertAdjacentHTML('beforeend', `<div class="msg-bubble own">${escapeHTML(text)}</div>`);
+                input.value = '';
+                chatBox.scrollTop = chatBox.scrollHeight;
+                logToDev(`Chat payload emitted: ${text.length} chars`);
+            }
+        }
+
+        function addPostTag(tag) {
+            const ta = document.getElementById('social-post-text');
+            ta.value = (ta.value ? ta.value + ' ' : '') + `[${tag}]`;
+        }
+
+        function publishPost() {
+            const ta = document.getElementById('social-post-text');
+            const list = document.getElementById('published-posts-list');
+            const text = ta.value.trim();
+            if (!text) return;
+            list.insertAdjacentHTML('afterbegin', `<div class="card"><b>আপনার পোস্ট:</b><p>${escapeHTML(text)}</p></div>`);
+            ta.value = '';
+            logToDev('New social post published.');
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag] || tag));
+        }
+
+        function saveProfile() {
+            const data = {
+                name: document.getElementById('prof-name').value,
+                phone: document.getElementById('prof-phone').value,
+                email: document.getElementById('prof-email').value,
+                location: document.getElementById('prof-location').value,
+                dob: document.getElementById('prof-dob').value
+            };
+            localStorage.setItem('user_profile', JSON.stringify(data));
+            alert('প্রোফাইল ডেটা লোকাল ব্রাউজারে সফলভাবে সংরক্ষিত হয়েছে!');
+            logToDev(`Profile stored for user: ${data.name || 'Anonymous'}`);
+        }
+
+        const trackList = [
+            { title: "SoundHelix Song 1 (Instrumental)", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+            { title: "SoundHelix Song 2 (Ambient)", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" }
+        ];
+        const audio = document.getElementById('audio-player');
+        let currentTrack = -1;
+
+        function initMusic() {
+            const listEl = document.getElementById('music-list');
+            if (!listEl) return;
+            listEl.innerHTML = trackList.map((t, i) => `
+                <div style="padding:10px; border-bottom:1px solid var(--card-border); cursor:pointer; display:flex; justify-content:space-between;" onclick="playTrack(${i})">
+                    <span>🎵 ${t.title}</span>
+                    <span>▶ প্লে</span>
+                </div>
+            `).join('');
+        }
+
+        function playTrack(idx) {
+            currentTrack = idx;
+            document.getElementById('now-playing-title').innerText = trackList[idx].title;
+            audio.src = trackList[idx].src;
+            audio.play();
+            document.getElementById('play-pause-btn').innerText = '⏸';
+            logToDev(`Streaming track: ${trackList[idx].title}`);
+        }
+
+        function togglePlay() {
+            if (currentTrack === -1 && trackList.length > 0) {
+                playTrack(0);
+                return;
+            }
+            if (audio.paused) {
+                audio.play();
+                document.getElementById('play-pause-btn').innerText = '⏸';
+            } else {
+                audio.pause();
+                document.getElementById('play-pause-btn').innerText = '▶';
+            }
+        }
+
+        window.onload = function() {
+            initMusic();
+            initCountryCodes();
+            const savedVisits = localStorage.getItem('site_visits');
+            if (savedVisits) {
+                const vc = document.getElementById('visit-counter');
+                if (vc) vc.innerText = parseInt(savedVisits, 10).toLocaleString('en-US');
+            }
+            const saved = localStorage.getItem('user_profile');
+            if (saved) {
+                const data = JSON.parse(saved);
+                if (data.name) document.getElementById('prof-name').value = data.name;
+                if (data.phone) document.getElementById('prof-phone').value = data.phone;
+                if (data.email) document.getElementById('prof-email').value = data.email;
+                if (data.location) document.getElementById('prof-location').value = data.location;
+                if (data.dob) document.getElementById('prof-dob').value = data.dob;
+            }
+        };
+    </script>
+</body>
+</html>
